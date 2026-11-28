@@ -6,6 +6,9 @@ from pathlib import Path
 from typing import Any
 
 import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -19,8 +22,6 @@ from sklearn.metrics import (
 )
 
 from src.utils import REPORTS_DIR, SENTIMENT_ORDER
-
-matplotlib.use("Agg")
 
 
 def compute_classification_metrics(

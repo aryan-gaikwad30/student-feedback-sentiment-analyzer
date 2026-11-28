@@ -1,8 +1,8 @@
 # Student Feedback Sentiment Analyzer
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-TF--IDF%20%2B%20ML-orange?logo=scikitlearn&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12%2B%20(Tested%203.14.6)-blue?logo=python&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9.0-orange?logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?logo=streamlit&logoColor=white)
 
 An academic minor project that analyzes written student feedback and classifies each comment into **Positive**, **Negative**, or **Neutral** using TF-IDF features, Multinomial Naive Bayes, Logistic Regression, and a Streamlit dashboard.
 
@@ -145,10 +145,11 @@ python -m pytest -v
 
 ```text
 student-feedback-sentiment-analyzer/
+├── .github/workflows/tests.yml         # CI test workflow on push & pull requests
+├── .streamlit/config.toml              # Streamlit UI theme configuration
 ├── app.py                              # Streamlit UI (5 sections)
-├── requirements.txt
+├── requirements.txt                    # Pinned tested dependencies
 ├── README.md
-├── .streamlit/config.toml
 ├── src/
 │   ├── utils.py                        # Safe CSV reader, dataset download & validation
 │   ├── preprocessing.py                # TextPreprocessor & negation-safe cleaning
@@ -158,8 +159,12 @@ student-feedback-sentiment-analyzer/
 ├── models/
 │   └── final_model.joblib              # Saved tuned Logistic Regression pipeline
 ├── data/
-│   ├── raw/student_feedback_raw.csv    # Raw HEI feedback CSV + DATASET_INFO.md
-│   └── processed/student_feedback_clean.csv
+│   ├── raw/
+│   │   ├── DATASET_INFO.md             # Provenance, modifications & attribution
+│   │   ├── LICENSE                     # Upstream GPL-3.0 license text
+│   │   └── student_feedback_raw.csv    # Raw HEI feedback CSV (1,086 rows)
+│   └── processed/
+│       └── student_feedback_clean.csv  # Cleaned dataset (1,061 rows)
 ├── reports/                            # Saved CV/test metrics, confusion matrix, error log
 ├── tests/                              # Unit tests + Streamlit AppTest smoke test
 └── assets/                             # Static assets directory
@@ -167,12 +172,21 @@ student-feedback-sentiment-analyzer/
 
 ---
 
-## Tech Stack
+## Tech Stack & Tested Versions
 
-- **Python 3**, **Pandas**, **NumPy**
-- **Scikit-learn**, **NLTK**, **Joblib**
-- **Streamlit**, **Plotly**, **Matplotlib**
-- **Pytest**
+Tested on **Python 3.14.6** (requires Python 3.12+ for `numpy==2.5.2`, pinned in `requirements.txt` for reproducibility with `models/final_model.joblib`):
+
+- `pandas==3.0.5`, `numpy==2.5.2`
+- `scikit-learn==1.9.0`, `nltk==3.10.4`, `joblib==1.5.3`
+- `streamlit==1.67.0`, `plotly==7.2.0`, `matplotlib==3.11.1`
+- `pytest==9.1.1` (automated CI runs via `.github/workflows/tests.yml` on every push and pull request)
+
+---
+
+## License & Dataset Attribution
+
+- **Dataset Attribution**: The raw dataset (`data/raw/student_feedback_raw.csv`) is sourced from [`mbalvi/student_feedback_data`](https://github.com/mbalvi/student_feedback_data) (`Student_Feedback.csv`), licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+- **License Preservation & Modifications**: The upstream GPL-3.0 license is preserved in [`data/raw/LICENSE`](data/raw/LICENSE), and all preprocessing/deduplication modifications made to produce `data/processed/student_feedback_clean.csv` are documented in [`data/raw/DATASET_INFO.md`](data/raw/DATASET_INFO.md). In accordance with GPL-3.0 copyleft requirements for redistributing and deriving from the dataset, this repository's data artifacts remain subject to GPL-3.0 terms.
 
 ---
 
