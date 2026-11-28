@@ -1,0 +1,7 @@
+class,precision,recall,f1_score,support
+Positive,0.6983,0.7364,0.7168,110
+Neutral,0.24,0.3,0.2667,20
+Negative,0.7083,0.6145,0.6581,83
+macro avg,0.5489,0.5503,0.5472,213
+weighted avg,0.6592,0.6479,0.6517,213
+accuracy,0.6479,0.6479,0.6479,213
