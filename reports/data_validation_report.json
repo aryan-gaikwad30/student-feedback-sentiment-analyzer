@@ -1,0 +1,55 @@
+{
+  "source_url": "https://raw.githubusercontent.com/mbalvi/student_feedback_data/main/Student_Feedback.csv",
+  "repository_url": "https://github.com/mbalvi/student_feedback_data",
+  "license": "GNU General Public License v3.0 (GPL-3.0)",
+  "encoding_detected": "cp1252",
+  "raw_rows": 1086,
+  "raw_columns": [
+    "comments",
+    "sentiments"
+  ],
+  "missing_text_rows": 0,
+  "missing_label_rows": 0,
+  "empty_feedback_rows": 0,
+  "invalid_label_rows": 0,
+  "exact_duplicates_in_raw": 23,
+  "conflicting_label_rows_removed": 2,
+  "conflicting_examples": [
+    {
+      "feedback": "You taught us very well",
+      "sentiment": "Negative"
+    },
+    {
+      "feedback": "you taught us very well",
+      "sentiment": "Positive"
+    }
+  ],
+  "normalized_duplicates_removed": 23,
+  "clean_rows": 1061,
+  "raw_class_distribution": {
+    "Positive": 551,
+    "Neutral": 99,
+    "Negative": 436
+  },
+  "clean_class_distribution": {
+    "Positive": 548,
+    "Neutral": 99,
+    "Negative": 414
+  },
+  "clean_class_percentages": {
+    "Positive": 51.65,
+    "Neutral": 9.33,
+    "Negative": 39.02
+  },
+  "imbalance_ratio_max_to_min": 5.54,
+  "text_quality": {
+    "min_words": 1,
+    "median_words": 7.0,
+    "max_words": 31,
+    "mean_words": 7.57,
+    "min_chars": 6,
+    "max_chars": 170,
+    "non_ascii_rows": 13
+  },
+  "data_leakage_mitigation": "Removed exact, case-normalized, and whitespace-normalized duplicate texts as well as conflicting-label duplicates prior to stratified train/test splitting."
+}
