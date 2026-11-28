@@ -192,11 +192,10 @@ def _plot_sentiment_distribution(counts: dict[str, int], title_prefix: str) -> N
 
 
 def render_dashboard(artifacts: dict[str, Any]) -> None:
-    st.title("🎓 Student Feedback Sentiment Analyzer")
+    st.title("Student Feedback Sentiment Analyzer")
     st.markdown(
-        "An end-to-end NLP & Machine Learning application that classifies written student feedback "
-        "into **Positive**, **Neutral**, and **Negative** categories using TF-IDF feature extraction "
-        "and supervised classification."
+        "Classifies written college/course feedback into **Positive**, **Neutral**, or **Negative** "
+        "using TF-IDF features and supervised Machine Learning."
     )
 
     summary = artifacts["summary"]
@@ -239,9 +238,9 @@ def render_dashboard(artifacts: dict[str, Any]) -> None:
 
 
 def render_individual_analysis(model: Any) -> None:
-    st.header("💬 Individual Feedback Analysis")
+    st.header("Individual Feedback Analysis")
     st.write(
-        "Enter a student feedback comment below to predict its sentiment polarity and inspect "
+        "Paste or type a student comment below to check its predicted sentiment and "
         "model-estimated class probabilities."
     )
 
@@ -327,10 +326,10 @@ def render_individual_analysis(model: Any) -> None:
 
 
 def render_bulk_csv_analysis(model: Any) -> None:
-    st.header("📂 Bulk CSV Analysis")
+    st.header("Bulk CSV Analysis")
     st.write(
-        "Upload a CSV file containing student feedback records, select the feedback column, "
-        "run batch sentiment classification, and download the annotated results."
+        "Upload a CSV of student responses, pick the feedback text column, run batch predictions, "
+        "and download the labeled CSV."
     )
 
     sample_csv = (
@@ -439,7 +438,7 @@ def render_bulk_csv_analysis(model: Any) -> None:
 
 
 def render_model_performance(artifacts: dict[str, Any]) -> None:
-    st.header("📊 Model Evaluation & Performance")
+    st.header("Model Evaluation & Performance")
 
     summary = artifacts["summary"]
     comparison_df = artifacts["comparison_df"]
@@ -561,56 +560,44 @@ def render_model_performance(artifacts: dict[str, Any]) -> None:
 
 
 def render_about_project(artifacts: dict[str, Any]) -> None:
-    st.header("ℹ️ About the Project")
+    st.header("About Project")
     dataset_info = artifacts.get("summary", {}).get("dataset_summary", {})
 
     st.markdown(
         """
-        ### Project Introduction
-        Educational institutions collect large volumes of open-ended student feedback every semester.
-        Manually reading and categorizing hundreds or thousands of comments is slow and inconsistent.
-        **Student Feedback Sentiment Analyzer** automates this process using classical Natural Language
-        Processing (NLP) and supervised Machine Learning.
+        ### Overview
+        Colleges collect open-ended feedback from students at the end of every semester, and reading
+        through hundreds of comments by hand takes time. I built this minor project to automatically
+        sort feedback into **Positive**, **Negative**, and **Neutral** categories using classical NLP
+        and Scikit-learn.
 
-        ### Objectives
-        - Automatically classify written student feedback into **Positive**, **Negative**, and **Neutral**.
-        - Build a leakage-free, reproducible Scikit-learn pipeline (`TextPreprocessor` → `TfidfVectorizer` → Classifier).
-        - Compare **Multinomial Naive Bayes** and **Logistic Regression** fairly using stratified cross-validation.
-        - Provide single-text inference, bulk CSV batch analysis, interactive charts, and downloadable outputs.
+        ### What the Pipeline Does
+        1. **Data Cleaning**: Loaded the raw `cp1252` CSV, normalized labels (`1`/`0`/`2` -> Positive/Negative/Neutral),
+           and dropped 23 duplicates plus 2 conflicting-label rows before splitting so nothing leaks into the test set.
+        2. **Preprocessing**: Lowercasing, HTML/URL removal, contraction expansion (`don't` -> `do not`), and
+           whitespace cleanup. Tested stopword removal during cross-validation, but keeping all words scored higher
+           on short feedback lines.
+        3. **TF-IDF + Classifier**: Compared **Multinomial Naive Bayes** and **Logistic Regression** using 5-fold
+           stratified CV (`scoring="f1_macro"`), then evaluated once on the held-out 20% test split.
 
-        ### Methodology
-        1. **Data Validation & Deduplication**: Normalized sentiment labels, verified text encoding (`cp1252`),
-           and removed 23 exact/normalized duplicates plus 2 conflicting-label duplicate rows prior to splitting.
-        2. **NLP Preprocessing**: Lowercase normalization, HTML/URL stripping, negation-preserving contraction
-           expansion (`don't` → `do not`), and whitespace normalization. Stopword removal was tested during
-           cross-validation and disabled because preserving short-text function words improved Macro F1.
-        3. **Feature Extraction**: TF-IDF vectorization fitted exclusively on training folds inside a Scikit-learn Pipeline.
-        4. **Controlled Optimization & Selection**: One 5-fold stratified `GridSearchCV` cycle on training data only
-           optimizing **Macro F1-score**, followed by a single evaluation on the untouched 20% test split.
-
-        ### Technologies Used
-        - **Language & Data**: Python 3, Pandas, NumPy
-        - **NLP & ML**: Scikit-learn (Pipeline, TF-IDF, MultinomialNB, LogisticRegression, GridSearchCV), NLTK, Joblib
-        - **Visualization & UI**: Streamlit, Plotly, Matplotlib
-        - **Quality Assurance**: Pytest
+        ### Tools Used
+        Python 3, Pandas, NumPy, Scikit-learn, NLTK, Joblib, Plotly, Matplotlib, Streamlit, Pytest.
         """
     )
 
-    st.subheader("Dataset Summary & Limitations")
+    st.subheader("Dataset & Limitations")
     st.markdown(
         f"""
-        - **Source**: [{dataset_info.get('repository_url', 'mbalvi/student_feedback_data')}]({dataset_info.get('repository_url', 'https://github.com/mbalvi/student_feedback_data')}) (`{dataset_info.get('license', 'GPL-3.0')}`)
-        - **Records**: {dataset_info.get('raw_rows', 1086)} raw rows → **{dataset_info.get('clean_rows', 1061)}** unique validated rows
-        - **Known Limitations**:
-          - **Small sample size & class imbalance**: Only 99 Neutral records (9.33%) exist in the dataset (5.54× imbalance ratio), limiting Neutral recall.
-          - **Short, noisy text**: Median comment length is 7 words and includes spelling typos and informal phrasing.
-          - **Label ambiguity**: Constructive suggestions (e.g., *"teachers should avoid favouritism"*) overlap semantically between Negative and Neutral annotations.
-          - **Out-of-vocabulary terms**: Rare words not observed in the 848 training comments do not contribute to TF-IDF features.
+        - **Dataset**: [{dataset_info.get('repository_url', 'mbalvi/student_feedback_data')}]({dataset_info.get('repository_url', 'https://github.com/mbalvi/student_feedback_data')}) (`{dataset_info.get('license', 'GPL-3.0')}`)
+        - **Size**: {dataset_info.get('raw_rows', 1086)} raw rows → **{dataset_info.get('clean_rows', 1061)}** unique cleaned rows
+        - **Limitations**:
+          - **Small Neutral class**: Only 99 Neutral rows (9.33%) exist in the dataset, so Neutral recall is low (`0.30`).
+          - **Short, noisy comments**: Average comment is ~7.5 words and includes typos (`teahcer`, `diffcult`, `sldies`).
+          - **Label overlap**: Constructive suggestions sometimes appear under both Negative and Neutral in the source data.
 
-        ### Future Scope
-        - Expand the labeled Neutral corpus with domain-curated institutional survey data.
-        - Add aspect-based categorization (Teaching Methodology, Course Content, Labs, Assessment).
-        - Support multi-semester trend tracking across departments and courses.
+        ### Ideas for Future Work
+        - Collect more Neutral examples so the minority class is better balanced.
+        - Add topic/aspect tagging (Teaching, Labs, Exams, Syllabus).
         """
     )
 
@@ -627,7 +614,7 @@ def main() -> None:
     artifacts = get_evaluation_artifacts()
 
     with st.sidebar:
-        st.title("🎓 Navigation")
+        st.title("Navigation")
         page = st.radio(
             "Go to",
             options=[
